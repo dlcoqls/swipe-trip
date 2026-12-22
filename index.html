@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#faf8f5">
+    <title>Swipe Trip — 당신의 다음 여행</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<header class="header">
+    <a class="logo" href="./">swipe<span>trip.</span></a>
+    <span class="header-text">YOUR NEXT DESTINATION</span>
+</header>
+
+<main>
+    <section class="intro">
+        <p class="eyebrow">FALL IN LOVE WITH SOMEWHERE NEW</p>
+        <h1>당신의 다음 여행과<br>매칭되세요<span>.</span></h1>
+        <p>마음이 가는 곳으로, 가볍게 스와이프.</p>
+    </section>
+
+    <nav class="tabs">
+        <button class="tab active" data-tab="discover">Discover</button>
+        <button class="tab" data-tab="matches">
+            Matches <span id="matchCount">0</span>
+        </button>
+        <button class="tab" data-tab="trip">My Trip</button>
+    </nav>
+
+    <section id="discover" class="panel">
+        <div class="filter">
+            <label for="region">어디로 떠날까요?</label>
+            <select id="region">
+                <option value="">전국</option>
+                <option value="1">서울</option>
+                <option value="2">인천</option>
+                <option value="3">대전</option>
+                <option value="4">대구</option>
+                <option value="5">광주</option>
+                <option value="6">부산</option>
+                <option value="7">울산</option>
+                <option value="8">세종</option>
+                <option value="31">경기</option>
+                <option value="32">강원</option>
+                <option value="33">충북</option>
+                <option value="34">충남</option>
+                <option value="35">경북</option>
+                <option value="36">경남</option>
+                <option value="37">전북</option>
+                <option value="38">전남</option>
+                <option value="39">제주</option>
+            </select>
+        </div>
+
+        <div id="status" role="status">여행지를 불러오는 중...</div>
+
+        <div class="card-area">
+            <article id="travelCard" class="travel-card" hidden>
+                <img id="travelImage" alt="관광지 사진" draggable="false">
+                <div class="gradient"></div>
+                <div id="swipeLabel" class="swipe-label"></div>
+                <span class="card-tag">DISCOVER KOREA</span>
+                <div class="card-info">
+                    <p id="travelNumber"></p>
+                    <h2 id="travelTitle"></h2>
+                    <p id="travelAddress"></p>
+                </div>
+            </article>
+        </div>
+
+        <div class="actions">
+            <div>
+                <button id="passBtn" class="action pass" aria-label="넘기기">×</button>
+                <small>PASS</small>
+            </div>
+            <div>
+                <button id="undoBtn" class="action undo" aria-label="되돌리기">↶</button>
+                <small>UNDO</small>
+            </div>
+            <div>
+                <button id="likeBtn" class="action like" aria-label="좋아요">♥</button>
+                <small>LIKE</small>
+            </div>
+        </div>
+        <p class="hint">← 왼쪽으로 넘기기 · 오른쪽으로 좋아요 →</p>
+    </section>
+
+    <section id="matches" class="panel" hidden>
+        <div class="section-heading">
+            <h2>Your Matches.</h2>
+            <p>당신의 마음을 사로잡은 여행지</p>
+        </div>
+        <div id="matchList" class="match-grid"></div>
+    </section>
+
+    <section id="trip" class="panel" hidden>
+        <div class="section-heading">
+            <h2>My Trip.</h2>
+            <p>마음에 드는 여행지로 만드는 나만의 일정</p>
+        </div>
+        <div id="tripList"></div>
+        <button id="copyBtn" class="primary">여행 코스 복사하기</button>
+        <button id="clearBtn" class="secondary">코스 초기화</button>
+    </section>
+</main>
+
+<dialog id="matchModal">
+    <div class="modal-heart">♥</div>
+    <p class="eyebrow">YOUR NEXT ADVENTURE</p>
+    <h2>It's a Match!</h2>
+    <img id="matchImage" alt="매칭된 여행지">
+    <h3 id="matchTitle"></h3>
+    <p>새로운 여행이 당신을 기다리고 있어요.</p>
+    <button id="continueBtn" class="primary">계속 탐색하기</button>
+</dialog>
+
+<div id="toast" role="status"></div>
+
+<footer>
+    <strong>swipe trip.</strong>
+    <p>Discover Korea, one swipe at a time.</p>
+    <small>관광정보 제공 · 한국관광공사 TourAPI</small>
+</footer>
+
+</body>
+</html>
